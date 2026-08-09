@@ -1,1175 +1,843 @@
+<!--
+  ============================================================================
+  CANONICAL DECISION: (A) MIRROR / COMPANION PAGE
+  ============================================================================
+  <link rel="canonical" href="https://defencecore.com/">
+
+  Why A and not B:
+  This page is a full product landing page — hero, detections, pricing, FAQ.
+  That is the same page type, the same product and the same commercial intent
+  as the defencecore.com homepage. Any keyword it could win ("supabase security
+  monitoring", "supabase incident detection", "supabase log monitoring") sits
+  directly adjacent to the main site's existing set (supabase row level
+  security / auth monitoring / analytics / api security) and would be served by
+  the main site's homepage anyway. A self-referencing canonical here would put
+  two near-identical commercial pages into the same result set and split the
+  signal between them — the exact outcome the brief says to avoid.
+
+  Option B is only honest when the second property has genuinely different
+  content answering genuinely different queries. A duplicate landing page is
+  not that. GitHub Pages cannot 301, so rel=canonical to the main site is the
+  correct consolidation tool: this page stays crawlable, useful and shareable,
+  and every ranking signal it earns is passed to https://defencecore.com/.
+
+  Consequence, stated plainly: this page is NOT expected to rank on its own.
+  That is the intended behaviour, not a defect.
+  ============================================================================
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phone Number Fraud Check — Free Reputation Lookup | DefenceCore</title>
-  <meta name="description" content="Check any phone number against smishing, vishing, SIM-swap, and fraud campaigns. Free fraud investigation tool for analysts, fraud teams, and OSINT investigators — no signup needed.">
-  <meta name="keywords" content="phone number fraud check, fraud phone number lookup, phone fraud investigation, check phone number for fraud, fraud number checker, phone number scam lookup, smishing number lookup, vishing number check, phone number reputation check, fraud investigator tools, scam number database, phone fraud detection, phone number fraud history, fraud case phone lookup, is this number a scam, phone reputation check, phone number risk score, fraud number database, phone threat intelligence, osint phone lookup, phone number osint, fraud investigation tools free, scam call lookup, phone number scam check, smishing investigation, vishing fraud detection, SIM swap fraud, burner phone detector, VoIP fraud detection, phone fraud analyst tool, fraud trust safety tools, open source intelligence phone, data enrichment fraud, phone number abuse check, fraud phone number checker free, check if phone number is used for fraud">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Canonical & Open Graph -->
-  <link rel="canonical" href="https://defencecore.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://defencecore.github.io/">
-  <meta property="og:title" content="Phone Number Fraud Check — Free Reputation Lookup | DefenceCore">
-  <meta property="og:description" content="Check any phone number against smishing, vishing, SIM-swap, and fraud campaigns. Free fraud investigation tool — no signup needed.">
-  <meta property="og:image" content="https://defencecore.com/og-reputation.png">
-  <meta property="og:site_name" content="DefenceCore">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Phone Number Fraud Check — Free Lookup | DefenceCore">
-  <meta name="twitter:description" content="Check any phone number against active smishing, vishing, and fraud campaigns. Free tool for fraud investigators and security teams.">
-  <meta name="twitter:image" content="https://defencecore.com/og-reputation.png">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-  <meta name="author" content="DefenceCore">
+<title>Know When Your Supabase App Is Under Attack | Defencecore</title>
+<meta name="description" content="Defencecore reads your Supabase logs and opens an incident when credential stuffing, a leaked service_role key or disabled RLS shows up — with the evidence.">
 
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://defencecore.github.io/",
-        "url": "https://defencecore.github.io/",
-        "name": "Phone Number Fraud Check — Free Reputation Lookup | DefenceCore",
-        "description": "Check any phone number against smishing, vishing, SIM-swap, and fraud campaigns. Free fraud investigation tool for analysts, fraud teams, and OSINT investigators.",
-        "publisher": {
-          "@type": "Organization",
-          "name": "DefenceCore",
-          "url": "https://defencecore.com"
-        }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "DefenceCore Phone Reputation Check",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Web",
-        "url": "https://defencecore.com/tools/phone-reputation-check",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Free phone number fraud and reputation check tool. Check any number against smishing, vishing, SIM-swap, and fraud campaign datasets.",
-        "featureList": ["Phone fraud detection", "Smishing number lookup", "Vishing number check", "SIM-swap risk signal", "Composite fraud risk score 0-100", "Campaign history and observations"],
-        "audience": {
-          "@type": "Audience",
-          "audienceType": "Fraud investigators, security analysts, OSINT researchers, trust and safety teams"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do I check if a phone number is being used for fraud?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Paste the number into DefenceCore's free phone reputation check. It queries an aggregated fraud and threat dataset and returns a verdict — Flagged, Clean, or Unknown — plus the campaign type, first/last seen dates, and a composite risk score from 0 to 100. No signup required."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is a phone number fraud check?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A phone number fraud check queries a database of reported abuse — smishing campaigns, vishing calls, SIM-swap fraud, and other fraudulent activity — to see if a specific number has a history. It returns a reputation signal: whether the number has been observed in fraud campaigns, when it was first and last seen, how many reports it has, and a confidence score. It is used by fraud investigators, SOC analysts, and trust-and-safety teams to triage suspicious numbers quickly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is smishing and how do I investigate a smishing number?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Smishing is SMS-based phishing — fraudulent text messages that impersonate banks, couriers, or government agencies to steal credentials or financial data. To investigate a smishing number, run it through a phone reputation check like DefenceCore's free tool. You'll see whether the number has been reported in smishing campaigns, the campaign type, and the fraud risk score."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is vishing fraud and how do I check a vishing number?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Vishing (voice phishing) is fraud conducted over phone calls — typically impersonating bank support lines, HMRC, the IRS, or tech support to trick victims into transferring money or revealing account credentials. To check a suspected vishing number, use DefenceCore's reputation tool: paste the number and see if it's been flagged in vishing or fraud campaigns."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is this tool free for fraud investigators?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The phone reputation check is completely free with no signup required. It is built for professional use by fraud investigators, OSINT researchers, SOC analysts, and trust-and-safety teams. Rate limiting is applied to prevent misuse."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does a flagged result mean in a fraud investigation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A Flagged result means the number has been observed in one or more fraud or phishing campaigns in the DefenceCore dataset. Each observation includes the campaign type (smishing, vishing, SIM-swap, delivery scam, etc.), first-seen and last-seen dates, report count, and confidence value. A flag is an indicator — use it alongside your other investigation sources, not as a standalone verdict."
-            }
-          }
-        ]
+<link rel="canonical" href="https://defencecore.com/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Defencecore">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://defencecore.com/">
+<meta property="og:title" content="Know When Your Supabase App Is Under Attack | Defencecore">
+<meta property="og:description" content="Defencecore reads your Supabase logs and opens an incident when credential stuffing, a leaked service_role key or disabled RLS shows up — with the evidence.">
+<meta property="og:image" content="https://defencecorehq.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Defencecore — security monitoring for Supabase applications.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Know When Your Supabase App Is Under Attack | Defencecore">
+<meta name="twitter:description" content="Defencecore reads your Supabase logs and opens an incident when credential stuffing, a leaked service_role key or disabled RLS shows up — with the evidence.">
+<meta name="twitter:image" content="https://defencecorehq.github.io/og.png">
+<meta name="twitter:image:alt" content="Defencecore — security monitoring for Supabase applications.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0b09'/%3E%3Cpath d='M16 5l8 3v7.5c0 5-3.4 9.2-8 11.5-4.6-2.3-8-6.5-8-11.5V8z' fill='none' stroke='%23b6ff3a' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --bg:#08090a;
+  --bg-raise:#0e100f;
+  --bg-sink:#050606;
+  --line:#1d211c;
+  --line-soft:#151814;
+  --ink:#e9ede6;
+  --ink-dim:#9aa396;
+  --ink-faint:#6d766a;
+  --accent:#b6ff3a;
+  --accent-dim:#7fb32a;
+  --danger:#ff7a5c;
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;height:auto}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+p{margin:0 0 1rem}
+ul{margin:0;padding:0;list-style:none}
+
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+
+h1,h2,h3{margin:0 0 .6rem;font-weight:640;line-height:1.12;letter-spacing:-.032em}
+h1{font-size:clamp(2rem,7.2vw,3.75rem);letter-spacing:-.042em;line-height:1.05}
+h2{font-size:clamp(1.55rem,4.4vw,2.4rem);letter-spacing:-.036em}
+h3{font-size:1.06rem;letter-spacing:-.018em;line-height:1.35}
+
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-dim);margin:0 0 1rem;
+}
+.lede{font-size:clamp(1.02rem,2.4vw,1.19rem);color:var(--ink-dim);max-width:62ch}
+.section{padding:clamp(56px,9vw,104px) 0;border-top:1px solid var(--line-soft)}
+.section-head{max-width:66ch;margin-bottom:clamp(28px,5vw,48px)}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(8,9,10,.86);
+  backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--line-soft);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:640;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.site-nav ul{display:flex;align-items:center;gap:clamp(12px,3vw,26px)}
+.site-nav a{color:var(--ink-dim);font-size:.9rem}
+.site-nav a:hover{color:var(--ink)}
+.nav-hide{display:none}
+.nav-hide-sm{display:none}
+@media(min-width:400px){.nav-hide-sm{display:inline}}
+@media(min-width:640px){.nav-hide{display:inline}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:10px;font-weight:620;font-size:.97rem;
+  letter-spacing:-.01em;border:1px solid transparent;
+}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--accent);color:#08090a}
+.btn-primary:hover{background:#c8ff63}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--bg-raise)}
+.btn-ghost:hover{border-color:#2e352b}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(52px,10vw,110px) 0 clamp(44px,7vw,76px)}
+.hero h1 .accent{color:var(--accent)}
+.hero .lede{margin-top:1.15rem}
+.hero-note{
+  margin-top:20px;font-size:.87rem;color:var(--ink-faint);
+  display:flex;flex-wrap:wrap;gap:8px 18px;
+}
+.hero-note span{display:inline-flex;align-items:center;gap:7px}
+
+/* ---------- evidence card ---------- */
+.evidence{
+  margin-top:clamp(36px,6vw,56px);
+  background:var(--bg-sink);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;
+}
+.evidence-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-raise);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--danger);flex:none}
+.evidence-bar strong{font-size:.85rem;font-weight:620;letter-spacing:-.01em}
+.tag{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:2px 7px;
+}
+.evidence-body{padding:16px;overflow-x:auto}
+.evidence-body pre{
+  margin:0;font-family:var(--mono);font-size:.79rem;line-height:1.85;color:var(--ink-dim);
+  white-space:pre;
+}
+.evidence-body .hl{color:var(--accent)}
+.evidence-body .bad{color:var(--danger)}
+.evidence-foot{
+  padding:12px 16px;border-top:1px solid var(--line);
+  font-size:.83rem;color:var(--ink-faint);
+}
+
+/* ---------- grids ---------- */
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  background:var(--bg-raise);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;
+}
+.card h3{margin-bottom:.45rem}
+.card p{color:var(--ink-dim);font-size:.945rem;margin-bottom:0}
+.card .example{
+  margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);
+  font-family:var(--mono);font-size:.775rem;line-height:1.65;color:var(--ink-faint);
+  overflow-wrap:anywhere;
+}
+.card .example b{color:var(--ink-dim);font-weight:500}
+.icon{color:var(--accent);flex:none;display:block;margin-bottom:14px}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:step;display:grid;gap:14px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{
+  background:var(--bg-raise);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;
+}
+.step-n{
+  font-family:var(--mono);font-size:.72rem;color:var(--accent);
+  border:1px solid var(--accent-dim);border-radius:50%;
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+}
+.step p{color:var(--ink-dim);font-size:.945rem;margin-bottom:0}
+
+/* ---------- assurance ---------- */
+.assure{display:grid;gap:12px}
+@media(min-width:720px){.assure{grid-template-columns:repeat(2,1fr)}}
+.assure li{
+  display:flex;gap:12px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-raise);padding:18px 18px;
+}
+.assure h3{margin-bottom:.2rem}
+.assure p{margin:0;color:var(--ink-dim);font-size:.925rem}
+.check{color:var(--accent);flex:none;margin-top:3px}
+
+/* ---------- pricing ---------- */
+.price-card{
+  border:1px solid var(--line);border-radius:18px;background:var(--bg-raise);
+  padding:clamp(24px,5vw,38px);max-width:520px;
+}
+.price-amount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.price-amount b{font-size:clamp(2.4rem,8vw,3.1rem);font-weight:660;letter-spacing:-.045em;line-height:1}
+.price-amount span{color:var(--ink-dim);font-size:1rem}
+.price-trial{color:var(--accent);font-size:.9rem;font-family:var(--mono);letter-spacing:.02em}
+.price-list{margin:24px 0 4px;display:grid;gap:11px}
+.price-list li{display:flex;gap:11px;align-items:flex-start;font-size:.95rem;color:var(--ink-dim)}
+
+/* ---------- faq ---------- */
+.faq{display:grid;gap:0}
+.faq article{padding:24px 0;border-top:1px solid var(--line-soft)}
+.faq article:first-child{border-top:0}
+.faq h3{color:var(--ink);margin-bottom:.5rem}
+.faq p{color:var(--ink-dim);font-size:.95rem;margin-bottom:0}
+.faq p + p{margin-top:.7rem}
+
+/* ---------- cta ---------- */
+.cta{
+  border:1px solid var(--line);border-radius:18px;background:var(--bg-raise);
+  padding:clamp(28px,6vw,52px);text-align:center;
+}
+.cta .btn-row{justify-content:center}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--line-soft);padding:44px 0 56px;background:var(--bg-sink)}
+.footer-grid{display:grid;gap:28px}
+@media(min-width:720px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.footer-grid h3{font-size:.74rem;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.9rem}
+.footer-grid li{margin-bottom:.55rem}
+.footer-grid a{color:var(--ink-dim);font-size:.92rem}
+.footer-grid a:hover{color:var(--accent)}
+.footer-note{margin-top:36px;padding-top:22px;border-top:1px solid var(--line-soft);color:var(--ink-faint);font-size:.83rem}
+.footer-note p{margin:0 0 .5rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .btn,.site-nav a,.footer-grid a{transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://defencecore.com/#organization",
+      "name": "Defencecore",
+      "url": "https://defencecore.com/",
+      "description": "Security monitoring for Supabase applications. Defencecore reads a project's Auth, Postgres, Storage, Realtime and Edge Function logs, opens an incident when a detection rule matches, and shows the evidence behind every finding.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://defencecorehq.github.io/og.png",
+        "width": 1200,
+        "height": 630
       }
-    ]
-  }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --teal: #2dd4bf;
-      --teal-dim: #14b8a6;
-      --teal-glow: rgba(45, 212, 191, 0.15);
-      --teal-border: rgba(45, 212, 191, 0.2);
-      --bg: #0d1421;
-      --bg2: #111827;
-      --bg3: #1a2235;
-      --bg4: #1f2a40;
-      --text: #e2e8f0;
-      --text-dim: #64748b;
-      --text-mid: #94a3b8;
-      --border: rgba(255,255,255,0.06);
-      --border-bright: rgba(255,255,255,0.1);
-      --red: #f87171;
-      --amber: #fbbf24;
-      --sans: 'Inter', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', 'Courier New', monospace;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 48px;
-      background: rgba(13,20,33,0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.02em;
-    }
-
-    .logo-mark {
-      width: 30px;
-      height: 30px;
-      background: linear-gradient(135deg, #1a3a4a, #0d2535);
-      border: 1px solid var(--teal-border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--text-mid);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      background: var(--teal) !important;
-      color: #0d1421 !important;
-      font-weight: 600 !important;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 14px !important;
-      transition: opacity 0.2s !important;
-    }
-
-    .nav-cta:hover { opacity: 0.85 !important; }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 140px 48px 80px;
-      text-align: center;
-      position: relative;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 30%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 500px;
-      background: radial-gradient(ellipse, rgba(45,212,191,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(45,212,191,0.08);
-      border: 1px solid var(--teal-border);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 13px;
-      color: var(--teal-dim);
-      font-weight: 500;
-      margin-bottom: 28px;
-      letter-spacing: 0.01em;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      animation: pulse 2.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(45,212,191,0.4); }
-      50% { opacity: 0.6; box-shadow: 0 0 0 4px rgba(45,212,191,0); }
-    }
-
-    .hero-title {
-      font-size: clamp(34px, 5.5vw, 60px);
-      font-weight: 700;
-      line-height: 1.1;
-      color: #f1f5f9;
-      margin-bottom: 20px;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-title .accent {
-      background: linear-gradient(90deg, var(--teal), #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-sub {
-      font-size: 17px;
-      color: var(--text-mid);
-      max-width: 520px;
-      margin: 0 auto 40px;
-      line-height: 1.75;
-      font-weight: 400;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 64px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--teal);
-      color: #0d1421;
-      font-family: var(--sans);
-      font-weight: 700;
-      font-size: 15px;
-      padding: 14px 28px;
-      border-radius: 10px;
-      text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 4px 24px rgba(45,212,191,0.25);
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 32px rgba(45,212,191,0.35);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg3);
-      color: var(--text-mid);
-      font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 500;
-      padding: 14px 28px;
-      border: 1px solid var(--border-bright);
-      border-radius: 10px;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--teal-border);
-      color: var(--text);
-    }
-
-    /* TERMINAL */
-    .terminal-window {
-      background: var(--bg2);
-      border: 1px solid var(--border-bright);
-      border-radius: 14px;
-      overflow: hidden;
-      max-width: 640px;
-      width: 100%;
-      text-align: left;
-      box-shadow: 0 20px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
-    }
-
-    .terminal-header {
-      background: var(--bg3);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tbar-dot { width: 12px; height: 12px; border-radius: 50%; }
-    .tbar-dot.red   { background: #ff5f57; }
-    .tbar-dot.amber { background: #febc2e; }
-    .tbar-dot.green { background: #28c840; }
-
-    .tbar-title {
-      flex: 1;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 12px;
-      font-family: var(--mono);
-      letter-spacing: 0.04em;
-    }
-
-    .terminal-body {
-      padding: 24px 28px;
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .t-prompt { color: var(--text-dim); }
-    .t-cmd    { color: var(--teal); }
-    .t-label  { color: var(--text-dim); display: inline-block; width: 130px; }
-    .t-flagged { color: var(--red); font-weight: 600; }
-    .t-clean   { color: var(--teal); font-weight: 600; }
-    .t-score   { color: var(--amber); }
-    .t-divider { color: #1e2d3d; }
-    .t-comment { color: #2a3f52; }
-
-    .cursor {
-      display: inline-block;
-      width: 8px;
-      height: 15px;
-      background: var(--teal);
-      animation: blink 1.2s step-end infinite;
-      vertical-align: middle;
-      border-radius: 1px;
-      opacity: 0.8;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 0.8; }
-      50% { opacity: 0; }
-    }
-
-    /* STATS BAR */
-    .stats-bar {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 48px;
-      display: flex;
-      justify-content: center;
-      gap: 64px;
-      flex-wrap: wrap;
-    }
-
-    .stat { text-align: center; }
-
-    .stat-num {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--teal);
-      display: block;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      font-weight: 500;
-      margin-top: 2px;
-    }
-
-    /* SECTIONS */
-    section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 88px 48px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 11px;
-      color: var(--teal-dim);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    h2 {
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 700;
-      color: #f1f5f9;
-      margin-bottom: 40px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    /* STEPS */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    .step {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px 24px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .step:hover {
-      border-color: var(--teal-border);
-      box-shadow: 0 0 0 1px var(--teal-border);
-    }
-
-    .step-num {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--teal-dim);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      font-family: var(--mono);
-    }
-
-    .step-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: #f1f5f9;
-      margin-bottom: 8px;
-    }
-
-    .step-desc {
-      font-size: 14px;
-      color: var(--text-mid);
-      line-height: 1.65;
-    }
-
-    /* VERDICTS */
-    .verdicts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .verdict-card {
-      border-radius: 12px;
-      padding: 28px 24px;
-      border: 1px solid;
-    }
-
-    .verdict-card.flagged {
-      background: rgba(248,113,113,0.04);
-      border-color: rgba(248,113,113,0.2);
-    }
-
-    .verdict-card.clean {
-      background: rgba(45,212,191,0.04);
-      border-color: rgba(45,212,191,0.18);
-    }
-
-    .verdict-card.unknown {
-      background: rgba(251,191,36,0.04);
-      border-color: rgba(251,191,36,0.18);
-    }
-
-    .verdict-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .verdict-label.flagged { color: var(--red); }
-    .verdict-label.clean   { color: var(--teal); }
-    .verdict-label.unknown { color: var(--amber); }
-
-    .verdict-indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .verdict-indicator.flagged { background: var(--red); }
-    .verdict-indicator.clean   { background: var(--teal); animation: pulse 2s infinite; }
-    .verdict-indicator.unknown { background: var(--amber); }
-
-    .verdict-desc {
-      font-size: 14px;
-      color: var(--text-mid);
-      line-height: 1.65;
-    }
-
-    /* WHAT IT CHECKS */
-    .checks-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 20px;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: border-color 0.2s;
-    }
-
-    .check-item:hover { border-color: var(--teal-border); }
-
-    .check-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(45,212,191,0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 15px;
-    }
-
-    .check-text {
-      font-size: 14px;
-      color: var(--text-mid);
-      line-height: 1.55;
-    }
-
-    .check-text strong { color: var(--text); display: block; margin-bottom: 3px; font-weight: 600; }
-
-    /* PERSONAS */
-    .personas {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .persona {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 20px;
-      transition: border-color 0.2s;
-    }
-
-    .persona:hover { border-color: var(--teal-border); }
-
-    .persona-icon {
-      font-size: 22px;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .persona-role {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .persona-use {
-      font-size: 13px;
-      color: var(--text-mid);
-      line-height: 1.55;
-    }
-
-    /* METHODOLOGY */
-    .method-box {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 36px;
-    }
-
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .method-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      color: var(--text-mid);
-      line-height: 1.6;
-    }
-
-    .method-item::before {
-      content: '✓';
-      color: var(--teal);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* CTA */
-    .cta-section {
-      text-align: center;
-      padding: 88px 48px;
-      position: relative;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 500px;
-      height: 300px;
-      background: radial-gradient(ellipse, rgba(45,212,191,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-box {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 56px 48px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .cta-section h2 { margin-bottom: 12px; }
-
-    .cta-sub {
-      color: var(--text-mid);
-      font-size: 15px;
-      margin-bottom: 32px;
-    }
-
-    .cta-meta {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-top: 18px;
-    }
-
-    /* DIVIDER */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 0 48px;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .footer-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 13px;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--teal); }
-
-    @media (max-width: 600px) {
-      nav { padding: 14px 20px; }
-      .nav-links li:not(:last-child) { display: none; }
-      section { padding: 60px 20px; }
-      .hero { padding: 100px 20px 60px; }
-      .stats-bar { padding: 20px; gap: 32px; }
-      .cta-box { padding: 36px 24px; }
-      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
-      .divider { margin: 0 20px; }
-    }
-  </style>
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://defencecore.com/#software",
+      "name": "Defencecore",
+      "url": "https://defencecore.com/",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Security monitoring and incident detection for Supabase applications",
+      "operatingSystem": "Web browser",
+      "description": "Defencecore monitors a Supabase project's logs for credential stuffing and password spraying, exposed service_role keys, Row Level Security that is disabled or bypassed, unauthenticated Edge Functions and over-permissive Realtime channels. It is read-only by default and shows the log evidence behind every incident.",
+      "featureList": [
+        "Credential stuffing and password spraying detection in Supabase Auth logs",
+        "Exposed service_role key detection",
+        "Row Level Security disabled or bypassed detection",
+        "Unauthenticated Edge Function detection",
+        "Over-permissive Realtime channel detection",
+        "Log evidence attached to every incident",
+        "Read-only access by default"
+      ],
+      "publisher": { "@id": "https://defencecore.com/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "29",
+        "priceCurrency": "USD",
+        "url": "https://defencecore.com/",
+        "availability": "https://schema.org/InStock",
+        "category": "subscription",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "29",
+          "priceCurrency": "USD",
+          "billingDuration": 1,
+          "billingIncrement": 1,
+          "unitCode": "MON"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://defencecorehq.github.io/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Defencecore need write access to my Supabase project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Defencecore is read-only by default. It reads logs and configuration so it can describe what happened. It does not write rows, change your schema, rotate your keys or alter your policies. When a finding calls for a change, it tells you which change to make and you make it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will Defencecore slow my Supabase project down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Defencecore does not sit in the path of your requests. There is no proxy, no middleware and no SDK to add to your app. It reads your project's logs after the fact, so your users' requests take exactly as long as they did before you connected it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I'm on the Supabase free plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Detections still run. The difference is history: log retention on the free plan is shorter than on paid plans, so Defencecore has a smaller window of past activity to look at and older incidents age out sooner. Check the current retention window for your plan in your Supabase dashboard — it is set by Supabase, not by Defencecore."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Defencecore block or prevent attacks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and it doesn't claim to. Defencecore detects and explains. It tells you that 380 distinct emails were tried against your Auth endpoint in nine minutes, or that a table is serving rows to the anon role, and it shows the log lines that prove it. Blocking, rate limiting and key rotation stay in your hands — where a wrong move is reversible by you rather than by a vendor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does setup actually take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About two minutes. You connect your Supabase project with read-only access, and detections begin running against the logs your project is already producing. There is nothing to deploy, no agent to install and no code change in your application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Supabase logs does it read?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Auth, Postgres and PostgREST, Storage, Realtime and Edge Functions. Those five streams are where the behaviour Defencecore looks for shows up: sign-in attempts, the role and policy path a query took, object access, channel subscriptions and function invocations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know a finding is real and not a false alarm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every incident ships with its evidence: the matching log lines, timestamps, the affected table, function or channel, and the rule that fired. You are never asked to trust a severity badge on its own, and you can disagree with a finding after reading the same records the rule read."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
+
 <body>
 
-<nav>
-  <a href="https://defencecore.com" class="nav-logo" target="_blank" rel="noopener">
-    <div class="logo-mark">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="2.5" fill="#2dd4bf"/>
-        <line x1="12" y1="9.5" x2="12" y2="4" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="12" cy="3" r="1.5" fill="#2dd4bf"/>
-        <line x1="12" y1="14.5" x2="12" y2="20" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="12" cy="21" r="1.5" fill="#2dd4bf"/>
-        <line x1="9.5" y1="12" x2="4" y2="12" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="3" cy="12" r="1.5" fill="#2dd4bf"/>
-        <line x1="14.5" y1="12" x2="20" y2="12" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="21" cy="12" r="1.5" fill="#2dd4bf"/>
-        <line x1="10.2" y1="10.2" x2="6" y2="6" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="5" cy="5" r="1.5" fill="#2dd4bf"/>
-        <line x1="13.8" y1="10.2" x2="18" y2="6" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="19" cy="5" r="1.5" fill="#2dd4bf"/>
-        <line x1="10.2" y1="13.8" x2="6" y2="18" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="5" cy="19" r="1.5" fill="#2dd4bf"/>
-        <line x1="13.8" y1="13.8" x2="18" y2="18" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="19" cy="19" r="1.5" fill="#2dd4bf"/>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://defencecore.com/">
+      <svg width="24" height="24" viewBox="0 0 32 32" role="img" aria-label="Defencecore logo">
+        <title>Defencecore logo</title>
+        <path d="M16 4l9 3.4v8.2c0 5.6-3.7 10.4-9 12.9-5.3-2.5-9-7.3-9-12.9V7.4z" fill="none" stroke="#b6ff3a" stroke-width="2.2" stroke-linejoin="round"/>
       </svg>
-    </div>
-    DefenceCore
-  </a>
-  <ul class="nav-links">
-    <li><a href="#how-it-works">How it works</a></li>
-    <li><a href="#verdicts">Results</a></li>
-    <li><a href="#who">Who uses it</a></li>
-    <li><a href="https://defencecore.com/blog" target="_blank">Blog</a></li>
-    <li><a href="https://defencecore.com/tools/phone-reputation-check" target="_blank" class="nav-cta">Check a number</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">
-    <div class="dot"></div>
-    Phone Reputation Check · No signup required
-  </div>
-
-  <h1 class="hero-title">
-    Know if a number<br>
-    <span class="accent">has a history</span>
-  </h1>
-
-  <p class="hero-sub">
-    Paste any phone number and see if it's been linked to smishing, vishing, or fraud campaigns. Useful context for investigators, fraud analysts, and security teams.
-  </p>
-
-  <div class="hero-actions">
-    <a href="https://defencecore.com/tools/phone-reputation-check" target="_blank" rel="noopener" class="btn-primary">
-      Check a number →
+      <span>Defencecore</span>
     </a>
-    <a href="#how-it-works" class="btn-secondary">
-      See how it works
-    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a class="nav-hide-sm" href="#detections">What it catches</a></li>
+        <li><a class="nav-hide" href="#how">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a class="nav-hide" href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
 
-  <div class="terminal-window">
-    <div class="terminal-header">
-      <div class="tbar-dot red"></div>
-      <div class="tbar-dot amber"></div>
-      <div class="tbar-dot green"></div>
-      <span class="tbar-title">phone-reputation-check</span>
-    </div>
-    <div class="terminal-body">
-      <div><span class="t-prompt">$ </span><span class="t-cmd">check +1-555-0192</span></div>
-      <div class="t-comment"># looking up reputation data...</div>
-      <br>
-      <div><span class="t-label">number</span>+1 555-019-2xxx</div>
-      <div><span class="t-label">verdict</span><span class="t-flagged">Flagged</span></div>
-      <div><span class="t-label">risk score</span><span class="t-score">78 / 100</span></div>
-      <div class="t-divider">────────────────────────────</div>
-      <div><span class="t-label">campaign</span>smishing · delivery scam</div>
-      <div><span class="t-label">first seen</span>2026-03-14</div>
-      <div><span class="t-label">last seen</span>2026-06-09</div>
-      <div><span class="t-label">reports</span>47 confirmed</div>
-      <div class="t-divider">────────────────────────────</div>
-      <div class="t-comment"># result ready to copy into your case file</div>
-      <br>
-      <div><span class="t-prompt">$ </span><span class="cursor"></span></div>
-    </div>
-  </div>
-</section>
+<main id="main">
 
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat">
-    <span class="stat-num">8,247+</span>
-    <span class="stat-label">Numbers tracked</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">6</span>
-    <span class="stat-label">Campaign types covered</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">0–100</span>
-    <span class="stat-label">Risk score range</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">Free</span>
-    <span class="stat-label">No account needed</span>
-  </div>
-</div>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow">Security monitoring for Supabase</p>
+    <h1 id="hero-title">Your Supabase logs already recorded the breach. <span class="accent">Nobody read them.</span></h1>
+    <p class="lede">
+      Defencecore reads your project's Auth, Postgres, Storage, Realtime and Edge Function
+      logs, opens an incident the moment a detection rule matches, and shows you the exact
+      log lines behind it. Built for teams shipping fast without a security engineer on staff.
+    </p>
 
-<!-- HOW IT WORKS -->
-<section id="how-it-works">
-  <span class="section-tag">How it works</span>
-  <h2>Simple lookup. Useful results.</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">Step 01</div>
-      <div class="step-title">Paste the number</div>
-      <div class="step-desc">Enter any phone number in international format. No account, no email, no friction.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">Step 02</div>
-      <div class="step-title">We check the dataset</div>
-      <div class="step-desc">The number is matched against a dataset of reported abuse — smishing campaigns, vishing calls, SIM-swap activity, and fraud cases.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">Step 03</div>
-      <div class="step-title">Read the result</div>
-      <div class="step-desc">You get a verdict, a risk score from 0 to 100, and the details behind it — campaign type, first/last seen, report count, and confidence.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">Step 04</div>
-      <div class="step-title">Copy to your notes</div>
-      <div class="step-desc">One click exports a timestamped, source-linked summary ready to drop into a case ticket, report, or Slack thread.</div>
-    </div>
-  </div>
-</section>
+    <p class="hero-note">
+      <span>
+        <svg class="check" width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Read-only by default
+      </span>
+      <span>
+        <svg class="check" width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        2-minute setup
+      </span>
+      <span>
+        <svg class="check" width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        No code changes in your app
+      </span>
+    </p>
 
-<div class="divider"></div>
+    <p class="btn-row">
+      <a class="btn btn-primary" href="https://defencecore.com/">Start the 7-day free trial</a>
+      <a class="btn btn-ghost" href="#detections">See what it catches</a>
+    </p>
 
-<!-- WHAT IT CHECKS -->
-<section>
-  <span class="section-tag">Coverage</span>
-  <h2>What types of activity it looks for</h2>
-  <div class="checks-grid">
-    <div class="check-item">
-      <div class="check-icon">📱</div>
-      <div class="check-text">
-        <strong>Smishing</strong>
-        SMS-based phishing that tricks people into clicking links or sharing credentials
+    <figure class="evidence">
+      <div class="evidence-bar">
+        <span class="dot" aria-hidden="true"></span>
+        <strong>Incident — credential stuffing against Auth</strong>
+        <span class="tag">Evidence attached</span>
+      </div>
+      <div class="evidence-body">
+<pre><span class="bad">412</span> failed sign-ins · <span class="bad">37</span> source IPs · <span class="bad">380</span> distinct emails · 9m14s
+--------------------------------------------------------------
+09:14:02  auth  login_failure  a***@gmail.com     203.0.113.44
+09:14:02  auth  login_failure  b***@outlook.com   198.51.100.9
+09:14:03  auth  login_failure  c***@gmail.com     203.0.113.44
+   ... 408 more attempts in this window ...
+09:23:16  auth  <span class="hl">login_success</span>  d***@gmail.com     198.51.100.9
+--------------------------------------------------------------
+<span class="hl">Rule</span>  auth.credential_stuffing  (distinct_emails &gt; 50 / 10m)</pre>
+      </div>
+      <figcaption class="evidence-foot">
+        Illustrative incident view. Every finding shows the rule that fired and the log
+        records it matched — including the one attempt that succeeded.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===================== DETECTIONS ===================== -->
+  <section class="section" id="detections" aria-labelledby="detections-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="detections-title">What it catches</h2>
+        <p class="lede">
+          Five failure modes that account for most of what actually goes wrong on a Supabase
+          project — and what each one looks like in your logs before anyone notices.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="10.5" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V7.6a4 4 0 018 0v2.9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <h3>Credential stuffing and password spraying</h3>
+          <p>
+            Breached password lists get replayed against your Auth endpoint. One password
+            tried across hundreds of accounts rarely trips a rate limit — it just looks like
+            traffic until one attempt lands.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> 380 distinct emails, 37 IPs, 412 failures in 9 minutes,
+            then a single <code>login_success</code> from an IP that had failed 11 times.
+          </p>
+        </article>
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 12h7m-3 0v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h3>Exposed <code>service_role</code> keys</h3>
+          <p>
+            The <code>service_role</code> key bypasses every policy you have written. It
+            reaches client bundles by accident more often than anyone admits — a copied
+            env var, a server route inlined into a component, a debug commit.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> requests carrying the <code>service_role</code> JWT arriving
+            with a browser <code>Origin</code> header and residential IPs, not your server's.
+          </p>
+        </article>
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l4-3h8l4 3M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <h3>Row Level Security disabled or bypassed</h3>
+          <p>
+            RLS turned off during development and never turned back on, or a policy whose
+            <code>USING</code> clause is broader than it reads. The table answers everyone,
+            and nothing errors — the rows just leave.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> <code>public.profiles</code> with RLS disabled, serving 4,120
+            rows to the <code>anon</code> role through PostgREST in a single hour.
+          </p>
+        </article>
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3L5 13.5h6L10.5 21 19 10.5h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <h3>Unauthenticated Edge Functions</h3>
+          <p>
+            An Edge Function deployed with JWT verification off is a public endpoint with
+            your database credentials behind it. It works perfectly in testing, which is
+            exactly why it ships.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> <code>send-invoice</code> returning <code>200</code> to
+            requests with no <code>Authorization</code> header, from IPs outside your app.
+          </p>
+        </article>
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.2 7.2a6.8 6.8 0 000 9.6m9.6-9.6a6.8 6.8 0 010 9.6M4 4a11.3 11.3 0 000 16m16-16a11.3 11.3 0 010 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <h3>Over-permissive Realtime channels</h3>
+          <p>
+            Realtime respects RLS only when you have configured it to. A channel opened on a
+            table without the right policy streams every insert and update to whoever
+            subscribes, live.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> an <code>anon</code> subscription to changes on
+            <code>public.orders</code> receiving rows belonging to every customer.
+          </p>
+        </article>
+
+        <article class="card">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18V6m0 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 15l3.5-4.5 3 2.5L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>And the evidence for all of it</h3>
+          <p>
+            Every incident carries the rule that fired, the timestamps, the affected table,
+            function or channel, and the raw log records. You review what the rule reviewed,
+            and you are free to disagree with it.
+          </p>
+          <p class="example">
+            <b>Looks like:</b> a finding you can forward to a teammate without having to
+            explain where the numbers came from.
+          </p>
+        </article>
+
       </div>
     </div>
-    <div class="check-item">
-      <div class="check-icon">📞</div>
-      <div class="check-text">
-        <strong>Vishing</strong>
-        Voice calls impersonating banks, support lines, or government agencies
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+        <p class="lede">
+          Three steps, no deployment, and nothing added to your application code.
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <p class="step-n" aria-hidden="true">1</p>
+          <h3>Connect your project, read-only</h3>
+          <p>
+            Point Defencecore at your Supabase project with read-only access. There is no
+            agent to install, no proxy to route through and no SDK to import. Roughly two
+            minutes from signup to first scan.
+          </p>
+        </article>
+
+        <article class="step">
+          <p class="step-n" aria-hidden="true">2</p>
+          <h3>Detections run against your logs</h3>
+          <p>
+            Rules run continuously over the Auth, Postgres and PostgREST, Storage, Realtime
+            and Edge Function logs your project already produces. Nothing is added to the
+            request path, so nothing changes for your users.
+          </p>
+        </article>
+
+        <article class="step">
+          <p class="step-n" aria-hidden="true">3</p>
+          <h3>You get an incident with its evidence</h3>
+          <p>
+            A match opens an incident: what fired, when, which resource, and the log lines
+            that prove it — plus the specific change to make. You decide what to do with it.
+          </p>
+        </article>
       </div>
     </div>
-    <div class="check-item">
-      <div class="check-icon">🔄</div>
-      <div class="check-text">
-        <strong>SIM-Swap</strong>
-        Numbers linked to account takeover attempts through carrier social engineering
+  </section>
+
+  <!-- ===================== ASSURANCE ===================== -->
+  <section class="section" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="safety-title">It explains a problem. It never causes one.</h2>
+        <p class="lede">
+          A monitoring tool that can break production is not a monitoring tool. Defencecore
+          is deliberately built with less power than it could have.
+        </p>
+      </div>
+
+      <ul class="assure">
+        <li>
+          <svg class="check" width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Read-only by default</h3>
+            <p>No writes, no schema changes, no policy edits, no key rotation. It reports; you act.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="check" width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Not in your request path</h3>
+            <p>No proxy and no middleware, so your app's latency is exactly what it was before.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="check" width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Detection, not enforcement</h3>
+            <p>It will not block traffic or lock accounts. Nothing it does can take your app down.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="check" width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <h3>Every finding is auditable</h3>
+            <p>Raw log lines on each incident, so you can check the rule's reasoning yourself.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-title">Pricing</h2>
+        <p class="lede">One plan. Every detection included — security coverage is not a feature tier.</p>
+      </div>
+
+      <div class="price-card">
+        <h3>Defencecore</h3>
+        <p class="price-amount"><b>$29</b> <span>per month</span></p>
+        <p class="price-trial">7-day free trial</p>
+        <ul class="price-list">
+          <li>
+            <svg class="check" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>All five detection areas — Auth, keys, RLS, Edge Functions, Realtime</span>
+          </li>
+          <li>
+            <svg class="check" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Log evidence attached to every incident</span>
+          </li>
+          <li>
+            <svg class="check" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Read-only access, no code changes in your application</span>
+          </li>
+          <li>
+            <svg class="check" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.6l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Two-minute setup</span>
+          </li>
+        </ul>
+        <p class="btn-row">
+          <a class="btn btn-primary" href="https://defencecore.com/">Start the 7-day free trial</a>
+        </p>
       </div>
     </div>
-    <div class="check-item">
-      <div class="check-icon">📦</div>
-      <div class="check-text">
-        <strong>Delivery Scams</strong>
-        Fake parcel notifications used to collect card details or addresses
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <h2 id="faq-title">Questions people actually ask</h2>
+      </div>
+
+      <div class="faq">
+        <article>
+          <h3>Does Defencecore need write access to my Supabase project?</h3>
+          <p>
+            No. Defencecore is read-only by default. It reads logs and configuration so it can
+            describe what happened. It does not write rows, change your schema, rotate your keys
+            or alter your policies. When a finding calls for a change, it tells you which change
+            to make and you make it.
+          </p>
+        </article>
+
+        <article>
+          <h3>Will Defencecore slow my Supabase project down?</h3>
+          <p>
+            No. Defencecore does not sit in the path of your requests. There is no proxy, no
+            middleware and no SDK to add to your app. It reads your project's logs after the
+            fact, so your users' requests take exactly as long as they did before you connected it.
+          </p>
+        </article>
+
+        <article>
+          <h3>What if I'm on the Supabase free plan?</h3>
+          <p>
+            Detections still run. The difference is history: log retention on the free plan is
+            shorter than on paid plans, so Defencecore has a smaller window of past activity to
+            look at and older incidents age out sooner. Check the current retention window for
+            your plan in your Supabase dashboard — it is set by Supabase, not by Defencecore.
+          </p>
+        </article>
+
+        <article>
+          <h3>Does Defencecore block or prevent attacks?</h3>
+          <p>
+            No, and it doesn't claim to. Defencecore detects and explains. It tells you that 380
+            distinct emails were tried against your Auth endpoint in nine minutes, or that a table
+            is serving rows to the <code>anon</code> role, and it shows the log lines that prove it.
+          </p>
+          <p>
+            Blocking, rate limiting and key rotation stay in your hands — where a wrong move is
+            reversible by you rather than by a vendor.
+          </p>
+        </article>
+
+        <article>
+          <h3>How long does setup actually take?</h3>
+          <p>
+            About two minutes. You connect your Supabase project with read-only access, and
+            detections begin running against the logs your project is already producing. There
+            is nothing to deploy, no agent to install and no code change in your application.
+          </p>
+        </article>
+
+        <article>
+          <h3>Which Supabase logs does it read?</h3>
+          <p>
+            Auth, Postgres and PostgREST, Storage, Realtime and Edge Functions. Those five streams
+            are where the behaviour Defencecore looks for shows up: sign-in attempts, the role and
+            policy path a query took, object access, channel subscriptions and function invocations.
+          </p>
+        </article>
+
+        <article>
+          <h3>How do I know a finding is real and not a false alarm?</h3>
+          <p>
+            Every incident ships with its evidence: the matching log lines, timestamps, the affected
+            table, function or channel, and the rule that fired. You are never asked to trust a
+            severity badge on its own, and you can disagree with a finding after reading the same
+            records the rule read.
+          </p>
+        </article>
       </div>
     </div>
-    <div class="check-item">
-      <div class="check-icon">⚠️</div>
-      <div class="check-text">
-        <strong>Fraud Campaigns</strong>
-        Numbers tied to advance-fee, romance, investment, or OTP-bypass fraud
+  </section>
+
+  <!-- ===================== CTA ===================== -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="cta-title">Find out what your logs have been saying</h2>
+        <p class="lede" style="margin:0 auto">
+          Connect a Supabase project read-only and see the first pass of detections in about
+          two minutes.
+        </p>
+        <p class="btn-row">
+          <a class="btn btn-primary" href="https://defencecore.com/">Start the 7-day free trial</a>
+          <a class="btn btn-ghost" href="https://defencecore.com/blog">Read the Supabase security guides</a>
+        </p>
       </div>
     </div>
-    <div class="check-item">
-      <div class="check-icon">📊</div>
-      <div class="check-text">
-        <strong>Abuse Reports</strong>
-        Community-reported and analyst-confirmed indicators from active cases
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="https://defencecore.com/">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M16 4l9 3.4v8.2c0 5.6-3.7 10.4-9 12.9-5.3-2.5-9-7.3-9-12.9V7.4z" fill="none" stroke="#b6ff3a" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <span>Defencecore</span>
+        </a>
+        <p style="color:var(--ink-faint);font-size:.9rem;margin-top:.9rem;max-width:34ch">
+          Security monitoring for Supabase applications. Read-only by default.
+        </p>
       </div>
-    </div>
-  </div>
-</section>
 
-<div class="divider"></div>
+      <nav aria-labelledby="foot-product">
+        <h3 id="foot-product">Product</h3>
+        <ul>
+          <li><a href="https://defencecore.com/">Defencecore Supabase security monitoring</a></li>
+          <li><a href="https://defencecore.com/blog">Supabase security guides and write-ups</a></li>
+          <li><a href="#detections">What Defencecore catches</a></li>
+          <li><a href="#pricing">Defencecore pricing</a></li>
+        </ul>
+      </nav>
 
-<!-- VERDICTS -->
-<section id="verdicts">
-  <span class="section-tag">Understanding results</span>
-  <h2>What your result means</h2>
-  <div class="verdicts">
-    <div class="verdict-card flagged">
-      <div class="verdict-label flagged">
-        <div class="verdict-indicator flagged"></div>
-        Flagged
-      </div>
-      <div class="verdict-desc">The number appears in our dataset against one or more campaigns. The details show which campaign, how recent, and how confident. A flag means the number is worth a closer look — it's an indicator, not a verdict by itself.</div>
+      <nav aria-labelledby="foot-legal">
+        <h3 id="foot-legal">Legal</h3>
+        <ul>
+          <li><a href="https://defencecore.com/terms">Terms of service</a></li>
+          <li><a href="https://defencecore.com/privacy">Privacy policy</a></li>
+          <li><a href="https://defencecore.com/">Contact Defencecore</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="verdict-card clean">
-      <div class="verdict-label clean">
-        <div class="verdict-indicator clean"></div>
-        Clean
-      </div>
-      <div class="verdict-desc">No observations found in our dataset. This means no signal here — not that the number is safe. Numbers can be abused before they're ever reported. Treat clean as "nothing known" and use alongside your other sources.</div>
-    </div>
-    <div class="verdict-card unknown">
-      <div class="verdict-label unknown">
-        <div class="verdict-indicator unknown"></div>
-        Unknown
-      </div>
-      <div class="verdict-desc">Not enough coverage for this number's region to return a useful signal. We don't have enough data to say either way — check back as dataset coverage expands.</div>
-    </div>
-  </div>
-</section>
 
-<div class="divider"></div>
-
-<!-- WHO IT'S FOR -->
-<section id="who">
-  <span class="section-tag">Who uses it</span>
-  <h2>Built for people who work cases</h2>
-  <div class="personas">
-    <div class="persona">
-      <span class="persona-icon">🔍</span>
-      <div class="persona-role">OSINT Investigators</div>
-      <div class="persona-use">Enrich a number pulled from a case before spending time on a dead end</div>
-    </div>
-    <div class="persona">
-      <span class="persona-icon">🛡️</span>
-      <div class="persona-role">SOC & Incident Response</div>
-      <div class="persona-use">Quick context on a number from a smishing report before escalating</div>
-    </div>
-    <div class="persona">
-      <span class="persona-icon">🎯</span>
-      <div class="persona-role">Threat Intelligence</div>
-      <div class="persona-use">Cross-reference phone indicators against campaign data during attribution</div>
-    </div>
-    <div class="persona">
-      <span class="persona-icon">⚖️</span>
-      <div class="persona-role">Fraud Investigators</div>
-      <div class="persona-use">Check if a number ties to known fraud patterns before building a profile</div>
-    </div>
-    <div class="persona">
-      <span class="persona-icon">🔐</span>
-      <div class="persona-role">Trust & Safety Teams</div>
-      <div class="persona-use">Screen numbers at onboarding or during account abuse review</div>
-    </div>
-    <div class="persona">
-      <span class="persona-icon">🕵️</span>
-      <div class="persona-role">Private Investigators</div>
-      <div class="persona-use">Get a quick threat history read before building a subject profile</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- METHODOLOGY -->
-<section>
-  <span class="section-tag">Data & ethics</span>
-  <h2>Where the data comes from</h2>
-  <div class="method-box">
-    <div class="method-grid">
-      <div class="method-item">Aggregated abuse feeds from security community reporting</div>
-      <div class="method-item">Honeypot collection of inbound smishing and vishing activity</div>
-      <div class="method-item">Partner submissions from fraud and trust-and-safety teams</div>
-      <div class="method-item">Analyst-confirmed fraud cases from active investigations</div>
-      <div class="method-item">No scraping of private carrier systems or subscriber records</div>
-      <div class="method-item">Lookups are rate-limited and monitored for misuse</div>
-      <div class="method-item">Reputation indicator only — not a reverse phone lookup</div>
-      <div class="method-item">Dataset updated continuously; last refresh shown per result</div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-box">
-    <span class="section-tag">Get started</span>
-    <h2>Run a check on any number</h2>
-    <p class="cta-sub">Paste a phone number. Get a result in seconds. No account required.</p>
-    <a href="https://defencecore.com/tools/phone-reputation-check" target="_blank" rel="noopener" class="btn-primary" style="font-size:16px; padding:16px 36px;">
-      Open the tool →
-    </a>
-    <div class="cta-meta">
-      defencecore.com · 8,247+ numbers tracked · Updated continuously
-    </div>
-  </div>
-</section>
-
-<!-- FAQ (SEO) -->
-<div class="divider"></div>
-
-<section id="faq" style="max-width:900px; margin:0 auto; padding:88px 48px;">
-  <span class="section-tag">Common questions</span>
-  <h2>Phone fraud investigation, explained</h2>
-
-  <div style="display:flex; flex-direction:column; gap:16px;">
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        How do I check if a phone number is being used for fraud?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        Paste the number into DefenceCore's free phone reputation check. It queries an aggregated fraud and threat dataset and returns a verdict — <strong style="color:var(--text);">Flagged</strong>, <strong style="color:var(--text);">Clean</strong>, or <strong style="color:var(--text);">Unknown</strong> — along with the campaign type, first and last seen dates, and a composite <strong style="color:var(--text);">fraud risk score from 0 to 100</strong>. No account needed.
+    <div class="footer-note">
+      <p>
+        Defencecore detects and explains security problems in Supabase projects. It does not
+        block traffic, and it holds no third-party security certification.
       </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        What is smishing and how do I investigate a smishing number?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        <strong style="color:var(--text);">Smishing</strong> is SMS-based phishing — fraudulent texts impersonating banks, couriers, or government agencies to steal credentials or card data. To investigate a smishing number, run it through the phone reputation check. You'll see whether it appears in smishing campaign datasets, when it was first reported, and the confidence behind the signal.
+      <p>
+        This page is a companion to <a href="https://defencecore.com/">defencecore.com</a>,
+        which is the canonical home for this content. Supabase is a trademark of Supabase, Inc.
+        Defencecore is not affiliated with Supabase, Inc.
       </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        What is vishing fraud and how do I check a vishing number?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        <strong style="color:var(--text);">Vishing</strong> (voice phishing) is fraud over phone calls — typically impersonating bank support, HMRC, the IRS, or tech support to coerce victims into transfers or credential disclosure. To check a suspected vishing number, paste it into the tool and see if it's been flagged in vishing or broader fraud campaigns.
-      </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        What is SIM-swap fraud and how is it detected?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        <strong style="color:var(--text);">SIM-swap fraud</strong> is an account takeover technique where a fraudster convinces a carrier to transfer a victim's number to a new SIM they control — giving them access to SMS-based 2FA codes. Numbers that have been used in SIM-swap campaigns appear in the reputation dataset. The full DefenceCore platform also returns a live SIM-swap risk signal from carrier APIs.
-      </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        Is this a free fraud investigation tool?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        Yes — the phone reputation check is completely free with no signup required. It's built for professional use by <strong style="color:var(--text);">fraud investigators</strong>, OSINT researchers, SOC analysts, and trust-and-safety teams. Rate limiting is in place to prevent misuse. The full DefenceCore platform with carrier lookups, breach exposure scoring, and OSINT enrichment is available with a paid plan.
-      </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        What's the difference between a phone fraud check and a reverse phone lookup?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        A <strong style="color:var(--text);">reverse phone lookup</strong> tries to identify who owns a number — name, address, carrier. A <strong style="color:var(--text);">phone fraud check</strong> answers a different question: has this number been reported in fraud or phishing activity? DefenceCore's reputation tool is the latter — it won't tell you who owns the number, but it will tell you whether it has a fraud history and what campaigns it's been linked to.
-      </p>
-    </details>
-
-    <details style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px 28px; cursor:pointer;">
-      <summary style="font-size:15px; font-weight:600; color:#f1f5f9; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px;">
-        Can I use this for scam investigation and OSINT?
-        <span style="color:var(--teal); font-size:20px; flex-shrink:0; font-weight:300;">+</span>
-      </summary>
-      <p style="margin-top:16px; font-size:14px; color:var(--text-mid); line-height:1.7;">
-        Yes. The reputation check is one layer of a broader <strong style="color:var(--text);">phone number OSINT</strong> workflow. For deeper scam investigation — carrier data, VoIP detection, breach exposure, and up to 40 linked OSINT results — the full DefenceCore platform enriches a single identifier into a complete investigation report.
-      </p>
-    </details>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-left">
-    <div class="logo-mark" style="width:24px;height:24px;">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="12" r="2.5" fill="#2dd4bf"/>
-        <line x1="12" y1="9.5" x2="12" y2="4" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="12" cy="3" r="1.5" fill="#2dd4bf"/>
-        <line x1="12" y1="14.5" x2="12" y2="20" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="12" cy="21" r="1.5" fill="#2dd4bf"/>
-        <line x1="9.5" y1="12" x2="4" y2="12" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="3" cy="12" r="1.5" fill="#2dd4bf"/>
-        <line x1="14.5" y1="12" x2="20" y2="12" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round"/>
-        <circle cx="21" cy="12" r="1.5" fill="#2dd4bf"/>
-      </svg>
     </div>
-    © 2026 DefenceCore. Phone number OSINT for security teams.
   </div>
-  <ul class="footer-links">
-    <li><a href="https://defencecore.com" target="_blank">defencecore.com</a></li>
-    <li><a href="https://defencecore.com/privacy" target="_blank">Privacy</a></li>
-    <li><a href="https://defencecore.com/terms" target="_blank">Terms</a></li>
-    <li><a href="https://defencecore.com/blog" target="_blank">Blog</a></li>
-  </ul>
 </footer>
 
 </body>

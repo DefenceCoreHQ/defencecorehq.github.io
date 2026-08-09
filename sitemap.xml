@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  This sitemap exists so crawlers reliably discover the page and therefore read
+  its rel=canonical, which consolidates all ranking signal to
+  https://defencecore.com/. The URL below is intentionally canonicalised away.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://defencecorehq.github.io/</loc>
+    <lastmod>2026-08-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

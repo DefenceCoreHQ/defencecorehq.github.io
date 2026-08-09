@@ -1,0 +1,11 @@
+# https://defencecorehq.github.io/robots.txt
+#
+# This property is a companion to https://defencecore.com/ and every page here
+# carries <link rel="canonical"> pointing at the main site. Crawling must stay
+# open: a blocked page cannot be crawled, and a page that cannot be crawled
+# cannot have its canonical read. Do not add Disallow rules for / here.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://defencecorehq.github.io/sitemap.xml
